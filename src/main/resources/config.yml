@@ -1,0 +1,178 @@
+# ==============================================================
+#  DragonsBlade configuration
+#
+#  Colors use legacy '&' codes in every message / name / lore.
+#  Sounds use namespaced sound keys (e.g. minecraft:entity.ender_dragon.growl).
+#  Particles use Bukkit Particle enum names (e.g. DRAGON_BREATH).
+#  Materials use Bukkit Material enum names (e.g. NETHER_STAR).
+# ==============================================================
+
+settings:
+  # Broadcast altar activation / blade forging to the whole server.
+  broadcast-altar: true
+  # Broadcast when the blade item is destroyed (lava, void, explosion, despawn).
+  broadcast-blade-lost: true
+  # Give the rider Slow Falling for a few seconds when the ridden dragon vanishes.
+  ride-safe-landing: true
+  # The summoned, ridden dragon cannot be damaged by anything.
+  dragon-invulnerable: true
+  # If false (default) the ridden dragon's body does no contact damage to entities.
+  dragon-contact-damage: false
+
+# --------------------------------------------------------------
+# The blade item itself
+# --------------------------------------------------------------
+blade:
+  name: '&5&lDragon Blade'
+  lore:
+    - '&7Forged from the soul of the Ender Dragon.'
+    - '&7There can be only one.'
+    - ''
+    - '&dRight-Click        &8- &7Dragon Breath'
+    - '&dSneak + Right-Click &8- &7Dragon Roar'
+    - '&dSwap Hands (F)      &8- &7Dragon Dash'
+    - '&dSneak + Swap (F)    &8- &7Ride the Dragon'
+  # Minimum enforced level is 10 (Sharpness X).
+  sharpness-level: 10
+
+# --------------------------------------------------------------
+# Dragon Altar
+#
+# Build a 3x3 platform of base-block with the center-block placed
+# on top of the middle. Right-click the center block while carrying
+# every recipe material to forge the blade.
+# --------------------------------------------------------------
+altar:
+  structure:
+    base-block: OBSIDIAN
+    center-block: LODESTONE
+  # Material name -> amount required. Invalid names are skipped with a warning.
+  recipe:
+    DRAGON_EGG: 1
+    NETHER_STAR: 1
+    NETHERITE_BLOCK: 2
+    ECHO_SHARD: 4
+    DRAGON_HEAD: 1
+    END_CRYSTAL: 2
+
+# --------------------------------------------------------------
+# Abilities (cooldowns in seconds, damage in half-hearts)
+# --------------------------------------------------------------
+abilities:
+  breath:
+    cooldown: 12
+    damage: 8.0
+    range: 14
+    # Cone half-angle in degrees - entities inside the cone are damaged.
+    angle-degrees: 25
+    # Lingering dragon-breath cloud left at the point of impact.
+    cloud-duration: 6
+    cloud-radius: 3.0
+    cloud-harm-amplifier: 0
+  roar:
+    cooldown: 30
+    radius: 8.0
+    knockback: 2.2
+    strength-duration: 10
+    strength-amplifier: 1
+    resistance-duration: 10
+    resistance-amplifier: 0
+  dash:
+    cooldown: 8
+    power: 2.4
+    damage: 6.0
+    duration-ticks: 12
+  ride:
+    cooldown: 120
+    # How long the summoned dragon lasts, in seconds.
+    duration-seconds: 60
+    # Horizontal flight speed (blocks per tick of applied velocity).
+    speed: 1.6
+    # Ascend/descend speed for Space / Shift.
+    vertical-speed: 0.9
+
+# --------------------------------------------------------------
+# Sounds - set key to 'none' to disable a sound.
+# --------------------------------------------------------------
+sounds:
+  breath:
+    key: minecraft:entity.ender_dragon.shoot
+    volume: 1.0
+    pitch: 1.0
+  breath-impact:
+    key: minecraft:entity.dragon_fireball.explode
+    volume: 1.0
+    pitch: 1.0
+  roar:
+    key: minecraft:entity.ender_dragon.growl
+    volume: 2.0
+    pitch: 1.0
+  dash:
+    key: minecraft:entity.ender_dragon.flap
+    volume: 1.0
+    pitch: 0.8
+  ride-start:
+    key: minecraft:entity.ender_dragon.growl
+    volume: 1.5
+    pitch: 0.8
+  ride-end:
+    key: minecraft:entity.ender_dragon.flap
+    volume: 1.0
+    pitch: 0.6
+  altar-start:
+    key: minecraft:block.beacon.activate
+    volume: 1.5
+    pitch: 0.8
+  altar-charge:
+    key: minecraft:block.portal.ambient
+    volume: 1.0
+    pitch: 1.4
+  altar-complete:
+    key: minecraft:block.end_portal.spawn
+    volume: 1.5
+    pitch: 1.0
+
+# --------------------------------------------------------------
+# Particles (Bukkit Particle enum names)
+# --------------------------------------------------------------
+particles:
+  breath: DRAGON_BREATH
+  roar: EXPLOSION
+  dash: DRAGON_BREATH
+  ride-trail: DRAGON_BREATH
+  altar: PORTAL
+  altar-finish: EXPLOSION_EMITTER
+
+# --------------------------------------------------------------
+# Messages - '&' color codes; empty string disables a message.
+# --------------------------------------------------------------
+messages:
+  prefix: '&8[&5DragonsBlade&8] &r'
+  no-permission: '&cYou do not have permission to do that.'
+  player-only: '&cThis command can only be used by a player.'
+  player-not-found: '&cPlayer &e%player% &cwas not found.'
+  on-cooldown: '&c%ability% is on cooldown for another &e%seconds%s&c.'
+  fake-blade: '&cThis blade is a counterfeit... it holds no power.'
+  blade-picked-up: '&dThe Dragon Blade has chosen you as its bearer.'
+  blade-lost: '&5The Dragon Blade has been lost to the world...'
+  blade-reminted: '&eA Dragon Blade already existed - every old copy is now powerless.'
+  give-success: '&aGave the one true Dragon Blade to &e%player%&a.'
+  give-received: '&dYou have received the one true Dragon Blade!'
+  respawn-success: '&aThe Dragon Blade has been restored.'
+  reload-success: '&aConfiguration reloaded.'
+  altar-blade-exists: '&5The altar lies dormant... the Dragon Blade already exists.'
+  altar-busy: '&5The altar is already channeling...'
+  altar-missing-materials: '&cThe altar demands: &e%materials%'
+  altar-activated: '&5The altar awakens... stand back!'
+  altar-forged: '&5&l%player% has forged the Dragon Blade upon the altar!'
+  altar-built: '&aAltar constructed at &e%location%&a. Right-click the center block with the materials to activate it.'
+  ride-started: '&dYour dragon answers the call! It will serve you for &e%seconds%s&d. Use Sneak + Swap Hands to dismiss it.'
+  ride-ended: '&dYour dragon returns to the void.'
+  ride-time-up: '&dYour dragon''s time is up - it returns to the void.'
+  help:
+    - '&5&lDragonsBlade &8- &7commands:'
+    - '&d/dragonsblade give <player> &8- &7give the real Dragon Blade'
+    - '&d/dragonsblade altar &8- &7build a completed altar where you look'
+    - '&d/dragonsblade test &8- &7show debug information'
+    - '&d/dragonsblade respawn &8- &7restore the blade if it was lost'
+    - '&d/dragonsblade reload &8- &7reload the configuration'

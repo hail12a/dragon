@@ -1,0 +1,34 @@
+name: DragonsBlade
+version: '${project.version}'
+main: com.dragonsblade.DragonsBladePlugin
+api-version: '1.21'
+description: SMP custom relic plugin - a single, unique Dragon Blade with dragon powers.
+authors: [DragonsBlade]
+
+commands:
+  dragonsblade:
+    description: DragonsBlade main command.
+    usage: /<command> <give|altar|test|respawn|reload>
+    aliases: [db, dblade]
+
+permissions:
+  dragonsblade.admin:
+    description: Full access to every DragonsBlade command and feature.
+    default: op
+    children:
+      dragonsblade.use: true
+      dragonsblade.give: true
+      dragonsblade.test: true
+      dragonsblade.reload: true
+  dragonsblade.use:
+    description: Allows using the Dragon Blade abilities and activating the altar.
+    default: true
+  dragonsblade.give:
+    description: Allows /dragonsblade give.
+    default: op
+  dragonsblade.test:
+    description: Allows /dragonsblade test.
+    default: op
+  dragonsblade.reload:
+    description: Allows /dragonsblade reload.
+    default: op
